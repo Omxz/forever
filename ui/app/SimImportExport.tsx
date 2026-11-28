@@ -5,6 +5,7 @@ import {
 	JSON_EXPORTER,
 	JsonImporterDialog,
 	LINK_EXPORTER,
+	MONSTER_JAM_BIS_EXPORTER,
 	PAWN_EP_EXPORTER,
 	SIML_EXPORTER,
 	SimlImporterDialog,
@@ -28,6 +29,7 @@ const SixtyUpgradesExporterDialog = exporterDialog(SIXTY_UPGRADES_EP_EXPORTER);
 const PawnExporterDialog = exporterDialog(PAWN_EP_EXPORTER);
 const CliExporterDialog = exporterDialog(CLI_EXPORTER);
 const SimlExporterDialog = exporterDialog(SIML_EXPORTER);
+const MonsterJamBisExporterDialog = exporterDialog(MONSTER_JAM_BIS_EXPORTER);
 
 export const SimImportExport = () => {
 	// The menus open from the first frame but every dialog reads the item database, so the entries
@@ -57,6 +59,7 @@ export const SimImportExport = () => {
 						<ImportExportItem label={i18n.t('export.menu.sixty_upgrades_ep')} dialog={SixtyUpgradesExporterDialog} />
 						<ImportExportItem label={i18n.t('export.menu.pawn_ep')} dialog={PawnExporterDialog} />
 						<ImportExportItem label="CLI" dialog={CliExporterDialog} />
+						<ImportExportItem label={i18n.t('export.menu.monster_jam_bis')} dialog={MonsterJamBisExporterDialog} />
 					</>
 				)}
 			</ImportExportMenu>

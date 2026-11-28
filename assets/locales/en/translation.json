@@ -3207,10 +3207,14 @@
 		"sixty_upgrades_ep": {
 			"title": "Sixty Upgrades EP Export"
 		},
+		"monster_jam_bis": {
+			"title": "Monster Jam BiS Export"
+		},
 		"menu": {
 			"link": "Link",
 			"sixty_upgrades_ep": "60U EP",
-			"pawn_ep": "Pawn EP"
+			"pawn_ep": "Pawn EP",
+			"monster_jam_bis": "Monster Jam BiS"
 		}
 	},
 	"info": {

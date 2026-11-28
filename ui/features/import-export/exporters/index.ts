@@ -2,6 +2,7 @@ export { defaultExportCategories, EXPORT_CATEGORY_OPTIONS, selectedCategories } 
 export { CLI_EXPORTER } from './cli';
 export { createSettingsJson, JSON_EXPORTER } from './json';
 export { createLink, LINK_EXPORTER } from './link';
+export { MONSTER_JAM_BIS_EXPORTER } from './monster_jam_bis';
 export { PAWN_EP_EXPORTER } from './pawn_ep';
 export { SIML_EXPORTER, SIML_ROTATION_EXPORTER } from './siml';
 export { SIXTY_UPGRADES_EP_EXPORTER } from './sixty_upgrades_ep';

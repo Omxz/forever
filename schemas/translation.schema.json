@@ -11464,6 +11464,16 @@
 					"required": ["title"],
 					"additionalProperties": false
 				},
+				"monster_jam_bis": {
+					"type": "object",
+					"properties": {
+						"title": {
+							"type": "string"
+						}
+					},
+					"required": ["title"],
+					"additionalProperties": false
+				},
 				"menu": {
 					"type": "object",
 					"properties": {
@@ -11475,14 +11485,17 @@
 						},
 						"pawn_ep": {
 							"type": "string"
+						},
+						"monster_jam_bis": {
+							"type": "string"
 						}
 					},
-					"required": ["link", "sixty_upgrades_ep", "pawn_ep"],
+					"required": ["link", "sixty_upgrades_ep", "pawn_ep", "monster_jam_bis"],
 					"additionalProperties": false
 				}
 			},
 			"additionalProperties": false,
-			"required": ["title", "error", "link", "json", "wowhead", "pawn_ep", "cli", "siml", "siml_rotation", "categories", "sixty_upgrades_ep", "menu"]
+			"required": ["title", "error", "link", "json", "wowhead", "pawn_ep", "cli", "siml", "siml_rotation", "categories", "sixty_upgrades_ep", "monster_jam_bis", "menu"]
 		},
 		"info": {
 			"type": "object",
