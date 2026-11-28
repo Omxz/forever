@@ -1,0 +1,83 @@
+# Builds the sim engine the Monster Jam desktop app runs (wowsimforever.exe with the site inside) and publishes it as
+# a release the app downloads. Runs on every push to the monster-jam-bis branch, or by hand.
+name: Monster Jam sim engine
+
+on:
+    push:
+        branches: [monster-jam-bis]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: monster-jam-sim
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        steps:
+            - name: Checkout
+              uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+              with:
+                  # The build names each spec's last change from the history.
+                  fetch-depth: 0
+                  filter: blob:none
+
+            - name: Install Go
+              uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+              with:
+                  go-version: 1.27.x
+
+            - name: Install Protoc
+              uses: ./.github/actions/setup-protoc
+
+            - name: Install Protoc Go plugin
+              run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+
+            - name: Install Node
+              uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+              with:
+                  node-version: 26
+                  cache: npm
+
+            - name: Install packages
+              run: npm ci
+
+            - name: Generate sources
+              run: make ui/generated/proto/api.ts go-to-ts sim/core/proto/api.pb.go
+
+            - name: Test the Monster Jam parts
+              run: |
+                  npx vitest run ui/features/monster-jam ui/features/import-export/exporters/monster_jam_bis.test.ts
+                  go vet ./sim/selfupdate
+
+            - name: Build wowsimcli for the SIML imports
+              run: |
+                  go build -o "$RUNNER_TEMP/wowsimcli" ./cmd/wowsimcli
+                  echo "WOWSIMCLI=$RUNNER_TEMP/wowsimcli" >> "$GITHUB_ENV"
+
+            - name: Build the site
+              run: make dist/forever/.dirstamp
+
+            - name: Build the Windows engine
+              env:
+                  VERSION: mj-${{ github.run_number }}
+              run: |
+                  make -o dist/forever/.dirstamp binary_dist binary_dist/dist.go
+                  test -f binary_dist/forever/index.html
+                  cp ./assets/favicon_io/icon-windows_amd64.syso ./sim/web/icon_windows_amd64.syso
+                  GOOS=windows GOARCH=amd64 GOAMD64=v2 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=$VERSION" -o "$RUNNER_TEMP/out/wowsimforever.exe" ./sim/web
+                  cd "$RUNNER_TEMP/out" && zip -q wowsimforever_windows_amd64.zip wowsimforever.exe
+
+            - name: Publish
+              uses: softprops/action-gh-release@v2
+              with:
+                  tag_name: mj-sim-${{ github.run_number }}
+                  target_commitish: ${{ github.sha }}
+                  name: Monster Jam sim engine ${{ github.run_number }}
+                  body: The WoWSims Forever engine with the Monster Jam bridge, for the Monster Jam desktop app.
+                  make_latest: true
+                  files: ${{ runner.temp }}/out/wowsimforever_windows_amd64.zip

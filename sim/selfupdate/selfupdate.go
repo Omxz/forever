@@ -30,7 +30,8 @@ var (
 // Set to 1 in the environment of a process Restart started.
 const restartedFromEnv = "WOWSIMS_FOREVER_UPDATED_FROM"
 
-var repository = goselfupdate.NewRepositorySlug("wowsims", "forever")
+// The Monster Jam build updates from its own fork, so an update never drops the Monster Jam bridge.
+var repository = goselfupdate.NewRepositorySlug("Omxz", "forever")
 
 type Config struct {
 	Name       string              // The binary's name in the release assets and inside their archives, e.g. "wowsimforever".
