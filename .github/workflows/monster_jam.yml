@@ -70,7 +70,8 @@ jobs:
                   test -f binary_dist/forever/index.html
                   cp ./assets/favicon_io/icon-windows_amd64.syso ./sim/web/icon_windows_amd64.syso
                   GOOS=windows GOARCH=amd64 GOAMD64=v2 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=$VERSION" -o "$RUNNER_TEMP/out/wowsimforever.exe" ./sim/web
-                  cd "$RUNNER_TEMP/out" && zip -q wowsimforever_windows_amd64.zip wowsimforever.exe
+                  GOOS=linux GOARCH=amd64 GOAMD64=v2 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.Version=$VERSION" -o "$RUNNER_TEMP/out/wowsimforever" ./sim/web
+                  cd "$RUNNER_TEMP/out" && zip -q wowsimforever_windows_amd64.zip wowsimforever.exe && zip -q wowsimforever_linux_amd64.zip wowsimforever
 
             - name: Publish
               uses: softprops/action-gh-release@v2
@@ -80,4 +81,6 @@ jobs:
                   name: Monster Jam sim engine ${{ github.run_number }}
                   body: The WoWSims Forever engine with the Monster Jam bridge, for the Monster Jam desktop app.
                   make_latest: true
-                  files: ${{ runner.temp }}/out/wowsimforever_windows_amd64.zip
+                  files: |
+                      ${{ runner.temp }}/out/wowsimforever_windows_amd64.zip
+                      ${{ runner.temp }}/out/wowsimforever_linux_amd64.zip
